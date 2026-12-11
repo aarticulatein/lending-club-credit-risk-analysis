@@ -1,0 +1,8 @@
+pandas
+numpy
+matplotlib
+scikit-learn
+sqlalchemy>=2.0
+psycopg2-binary
+pyarrow
+jupyter
