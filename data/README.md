@@ -1,23 +1,9 @@
-# Data
-
-The raw Lending Club dataset is not included in this repository because of its large file size.
-
-## Source
-
-Lending Club accepted loans, 2007–2018 Q4, published on Kaggle:
-
-https://www.kaggle.com/datasets/wordsforthewise/lending-club
-
-File used: `accepted_2007_to_2018Q4.csv.gz`
-
 ## Project Dataset
 
-A subset of the accepted-loan data will be selected for this project after inspecting the original dataset.
+The raw file contains approximately 2.26M accepted loan records. This project uses the roughly 1.35M loans with a final outcome (Fully Paid, Charged Off or Default); loans still current or late are excluded because their outcome is unknown.
 
-The final selection criteria, target definition, sample size, and variables will be documented here after data exploration.
-
-## Reproducibility
-
-1. Download the dataset from the Kaggle link above.
-2. Place `accepted_2007_to_2018Q4.csv.gz` in this `data/` folder.
-3. Run the data acquisition notebook.
+- **Target:** `is_default` = 1 for Charged Off or Default, 0 for Fully Paid.
+- **Borrower and loan variables:** loan amount, term, income, DTI, FICO score (midpoint of low and high), revolving utilisation, credit history length, employment length, home ownership, verification status and loan purpose.
+- **Outcome fields (used for measurement only, never as model features):** total payments, principal repaid, recoveries, from which cash surplus and unrepaid principal are calculated.
+- **Cleaning:** records missing critical loan information removed; implausible DTI and income values set to missing; annual income capped at the 99.5th percentile.
+- **Modelling split:** trained on 2009-2014 loans, tested on 2015 loans.
